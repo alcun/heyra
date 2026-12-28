@@ -2,6 +2,12 @@
 
 All notable changes to Heyra are documented here. Newest first.
 
+## 2026-12-28
+
+### Changed
+- Heyra is on Mac, Windows and Linux: the download button picks your system, with the
+  others linked under it. The copy, questions and llms.txt say so too.
+
 ## 2026-11-02
 
 ### Changed

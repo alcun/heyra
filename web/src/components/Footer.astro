@@ -1,6 +1,5 @@
 ---
 // The foot of every page: the mark, where Heyra is officially distributed, and the links.
-const MAC = "https://github.com/alcun/heyra-desktop/releases/latest";
 const MAC_CODE = "https://github.com/alcun/heyra-desktop";
 const SERVER_CODE = "https://github.com/alcun/heyra";
 const credit = import.meta.env.HEYRA_CREDIT_URL;
@@ -16,7 +15,7 @@ const credit = import.meta.env.HEYRA_CREDIT_URL;
         {credit && <p class="made">Made by <a href={credit}>{new URL(credit).host}</a></p>}
       </div>
       <nav class="foot-cols" aria-label="Footer">
-        <div><p class="label">Mac</p><a href={MAC}>Download</a><a href={MAC_CODE}>Source</a><a href={`${MAC_CODE}/releases`}>Releases</a></div>
+        <div><p class="label">App</p><a href="/#download">Download</a><a href={MAC_CODE}>Source</a><a href={`${MAC_CODE}/releases`}>Releases</a></div>
         <div><p class="label">Server</p><a href={SERVER_CODE}>Source</a><a href="/llms.txt">llms.txt</a><a href="/#developers">API</a></div>
         <div><p class="label">More</p><a href="/#faq">FAQ</a><a href={`${MAC_CODE}/issues`}>Contact</a></div>
       </nav>
