@@ -20,10 +20,12 @@ FROM oven/bun:1-slim AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends tini curl bzip2 ca-certificates \
   && rm -rf /var/lib/apt/lists/*
 
-# The model, in its own layer so a code change does not fetch 640 MB again.
+# The model, in its own layer so a code change does not fetch 640 MB again. Its
+# weights come readable by their owner only, and the server runs as bun.
 ARG MODEL=sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8
 RUN mkdir -p /models && curl -fsSL "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/${MODEL}.tar.bz2" \
-  | tar -xj -C /models && mv "/models/${MODEL}" /models/parakeet && rm -rf /models/parakeet/test_wavs
+  | tar -xj -C /models && mv "/models/${MODEL}" /models/parakeet && rm -rf /models/parakeet/test_wavs \
+  && chmod -R a+rX /models
 
 WORKDIR /app
 COPY edge/package.json edge/bun.lock ./edge/
