@@ -23,14 +23,14 @@ hero?.addEventListener("pointermove", (e) => {
 hero?.addEventListener("pointerleave", () => orb.look(0, 0));
 stone.addEventListener("pointerenter", () => orb.hover(true));
 stone.addEventListener("pointerleave", () => orb.hover(false));
-const keyForm = $("#key"), keyInput = keyForm.querySelector("input"), forget = $("#forget");
+const keyForm = $("#key"), keyInput = keyForm.querySelector("input");
 
 const store = {
   get: () => { try { return localStorage.getItem("heyra-key") || ""; } catch { return ""; } },
   set: (v) => { try { v ? localStorage.setItem("heyra-key", v) : localStorage.removeItem("heyra-key"); } catch {} },
 };
 // A key is optional: the free allowance needs none. The key box appears only
-// when one is needed, and a saved key is used and can be forgotten.
+// when one is needed; a saved key is used, and /server saves or forgets one.
 let key = store.get(), needsKey = false;
 
 // Status text; "space" in the prompt is drawn as a key cap.
@@ -45,14 +45,12 @@ const say = (t) => {
 const IDLE = matchMedia("(pointer: coarse)").matches ? "Hold the orb to speak" : "space bar to speak";
 
 function showKey(message) {
-  keyForm.hidden = false; forget.hidden = true;
+  keyForm.hidden = false;
   if (needsKey && !key) stone.disabled = true;
   say(message || "Paste your key to start. It stays in this browser.");
 }
 function ready() {
-  // In the developer section: "Use a key in the demo" without one, "Forget key" with one.
-  keyForm.hidden = true; stone.disabled = false; forget.hidden = false;
-  forget.textContent = key ? "Forget key" : "Use a key in the demo"; say(IDLE);
+  keyForm.hidden = true; stone.disabled = false; say(IDLE);
 }
 keyForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -60,12 +58,6 @@ keyForm.addEventListener("submit", (e) => {
   if (key) { store.set(key); ready(); stone.focus(); }
   else if (!needsKey) ready();
 });
-forget.addEventListener("click", () => {
-  if (!key) { showKey("Paste your key for longer clips and no waiting. Leave it empty to go back."); return keyInput.focus(); }
-  key = ""; store.set("");
-  if (needsKey) showKey("Key forgotten."); else { ready(); say("Key forgotten. The free allowance still works."); }
-});
-
 // ---- the level -------------------------------------------------------------
 // Loudness of the voice, fast to rise and slow to fall, handed to the orb.
 let analyser = null, samples = null, frame = 0;
@@ -216,10 +208,6 @@ addEventListener("keydown", (e) => {
   if (!e.repeat) begin();
 });
 addEventListener("keyup", (e) => { if (e.key === " " && loose(e)) { e.preventDefault(); end(); } });
-
-// The code example names whichever host is serving this page.
-const example = $("#curl");
-if (example) example.textContent = example.textContent.replace("http://localhost:3000", location.origin);
 
 if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) { stone.disabled = true; say("This browser cannot record audio here."); }
 // A server with no free allowance asks for a key up front. The light by the

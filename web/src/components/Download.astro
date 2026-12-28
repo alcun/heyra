@@ -1,37 +1,63 @@
 ---
-// The download: one button for the system you're on (download.js picks it), the others
-// as links under it. The file names never change, so these always give the newest release.
+// The download: one button for the system you're on (download.js picks it) with what the
+// file is, and the other systems and the Homebrew line in a menu beside it. The file names
+// never change, so these always give the newest release.
 const LATEST = "https://github.com/alcun/heyra-desktop/releases/latest/download";
 const files = [
-  { os: "mac", name: "Mac", file: "Heyra.dmg" },
-  { os: "windows", name: "Windows", file: "HeyraSetup.exe" },
-  { os: "linux", name: "Linux", file: "Heyra.AppImage" },
+  { os: "mac", name: "Mac", file: "Heyra.dmg", what: "Apple Silicon · DMG" },
+  { os: "windows", name: "Windows", file: "HeyraSetup.exe", what: "10 and 11 · installer" },
+  { os: "linux", name: "Linux", file: "Heyra.AppImage", what: "64-bit · AppImage" },
 ];
 ---
-{files.map(({ os, name, file }) => (
-  <a class="btn primary dl-main" data-for={os} href={`${LATEST}/${file}`}>
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      {os === "mac" && <path fill="currentColor" d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.5-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.3 4.7 3.2 5.4 2.6 6.5c-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.6-.9.9-1.8.9-1.9-.1 0-1.7-.7-1.7-3zM9.6 3.6c.4-.5.8-1.3.7-2-.7 0-1.5.4-1.9 1-.4.5-.8 1.2-.7 2 .7 0 1.4-.4 1.9-1z"/>}
-      {os === "windows" && <path fill="currentColor" d="M1.5 3.4l5.6-.8v5H1.5zM7.9 2.5l6.6-1v6.1H7.9zM1.5 8.4h5.6v5l-5.6-.8zM7.9 8.4h6.6v6.1l-6.6-1z"/>}
-      {os === "linux" && <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M2 3h12v10H2zM4.5 6l2 2-2 2M8.5 10h3"/>}
-    </svg>
-    Download for {name}
-  </a>
-))}
-<slot />
-<p class="dl-others">
-  {files.map(({ os, name, file }) => <a data-for={os} href={`${LATEST}/${file}`}>{name}</a>)}
-</p>
+<div class="dl">
+  {files.map(({ os, name, file, what }) => (
+    <a class="dl-main" data-for={os} href={`${LATEST}/${file}`}>
+      <span>Download for {name}</span>
+      <small>{what}</small>
+    </a>
+  ))}
+  <details class="dl-more">
+    <summary aria-label="Other systems">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 10l5 5 5-5"/></svg>
+    </summary>
+    <div class="dl-menu">
+      {files.map(({ name, file, what }) => (
+        <a href={`${LATEST}/${file}`}><span>{name}</span><small>{what}</small></a>
+      ))}
+      <p class="dl-brew">
+        <code>brew install --cask alcun/tap/heyra</code>
+        <button type="button" id="copy-brew" aria-label="Copy the Homebrew command">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M5.5 5.5h7v7h-7zM10.5 5.5v-2h-7v7h2"/></svg>
+        </button>
+      </p>
+    </div>
+  </details>
+</div>
+<script src="/download-menu.js" defer is:inline></script>
 <style is:global>
-  /* No script, or a phone: the Mac's button, with links to the others. */
+  .dl { position: relative; z-index: 5; display: inline-flex; border-radius: 16px; background: #fff; color: #111216; text-align: left; }
+  .dl-main { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.85rem 1.6rem; color: inherit; text-decoration: none; border-radius: 16px 0 0 16px; }
+  .dl-main span { font: 600 1.1rem/1.1 var(--sans); }
+  .dl small { font: 400 0.8rem/1.1 var(--sans); }
+  .dl-main small { color: #5b5e69; }
+  .dl-main:hover, .dl-more summary:hover { background: #e9e9ec; }
+  .dl-more { display: flex; border-left: 1px solid #d3d4d9; }
+  .dl-more summary { list-style: none; display: grid; place-items: center; width: 3rem; height: 100%; cursor: pointer; border-radius: 0 16px 16px 0; }
+  .dl-more summary::-webkit-details-marker { display: none; }
+  .dl-more summary svg { width: 1.3rem; height: 1.3rem; }
+  /* Opens upwards: the button sits near the bottom of the first screen. */
+  .dl-menu { position: absolute; left: 50%; bottom: calc(100% + 0.6rem); translate: -50% 0; width: min(22.5rem, calc(100vw - 2rem)); padding: 0.45rem; border-radius: 16px; background: var(--panel); border: 1px solid #3b3e4c; box-shadow: 0 20px 50px rgb(0 0 0 / 0.55); color: var(--cream); }
+  .dl-menu a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.8rem 0.9rem; border-radius: 10px; color: inherit; text-decoration: none; }
+  .dl-menu a span { font: 500 1rem/1.1 var(--sans); }
+  .dl-menu a small { color: var(--slate); }
+  .dl-menu a:hover { background: rgb(255 255 255 / 0.06); }
+  .dl-brew { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.35rem 0 0; padding: 0.5rem 0.4rem 0.1rem 0.9rem; border-top: 1px solid var(--hair); }
+  .dl-brew code { font: 400 0.72rem/1.4 var(--mono); color: var(--slate); }
+  .dl-brew button { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 8px; background: none; color: var(--slate); cursor: pointer; }
+  .dl-brew button:hover { color: var(--cream); background: rgb(255 255 255 / 0.06); }
+  .dl-brew svg { width: 1rem; height: 1rem; }
+  /* No script, or a phone: the Mac's button, with the others in the menu. */
   .dl-main:not([data-for="mac"]) { display: none; }
-  .dl-others { flex-basis: 100%; display: flex; justify-content: center; gap: 1.1rem; margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--dim); }
-  .dl-others a { color: var(--slate); }
-  .dl-others a:hover { color: var(--cream); }
-  .dl-others a[data-for="mac"] { display: none; }
   :root[data-os="windows"] .dl-main, :root[data-os="linux"] .dl-main { display: none; }
-  :root[data-os="windows"] .dl-main[data-for="windows"], :root[data-os="linux"] .dl-main[data-for="linux"] { display: inline-flex; }
-  :root[data-os="windows"] .dl-others a, :root[data-os="linux"] .dl-others a { display: inline; }
-  :root[data-os="windows"] .dl-others a[data-for="windows"], :root[data-os="linux"] .dl-others a[data-for="linux"] { display: none; }
-  :root[data-os="windows"] .brew-row, :root[data-os="linux"] .brew-row { display: none; }
+  :root[data-os="windows"] .dl-main[data-for="windows"], :root[data-os="linux"] .dl-main[data-for="linux"] { display: flex; }
 </style>

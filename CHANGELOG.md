@@ -6,7 +6,9 @@ All notable changes to Heyra are documented here. Newest first.
 
 ### Changed
 - Heyra is on Mac, Windows and Linux: the download button picks your system, with the
-  others linked under it. The copy, questions and llms.txt say so too.
+  others and the Homebrew line in a menu beside it. The copy and llms.txt say so too.
+- The page is much shorter: the orb, the scene, four points, one picture and four
+  questions. The server has its own page at `/server`.
 
 ## 2026-11-02
 

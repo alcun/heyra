@@ -4,21 +4,15 @@
 import "../styles/base.css";
 
 const MAC_CODE = "https://github.com/alcun/heyra-desktop";
-const SERVER_CODE = "https://github.com/alcun/heyra";
-import { faq } from "../data/faq";
+import { homeFaq as faq } from "../data/faq";
 import Analytics from "../components/Analytics.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Download from "../components/Download.astro";
 const analyticsKey = import.meta.env.HEYRA_LOGGERLIZARD_KEY;
-const credit = import.meta.env.HEYRA_CREDIT_URL;
 const site = Astro.site;
 const canonical = site ? new URL("/", site).href : undefined;
 const og = site ? new URL("/og.jpg", site).href : undefined;
-const curl = `curl http://localhost:3000/v1/transcribe \\
-  --data-binary @clip.wav
-
-{ "text": "Draw me a cat in a hat.", "seconds": 2.4, "ms": 231 }`;
 ---
 <!doctype html>
 <html lang="en">
@@ -108,15 +102,11 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
     /* The orb lands as the dot above the Dock: one gold pulse. */
     .orb-landed .scene-orb { animation: landed 1s ease-out 1; }
     @keyframes landed { 30% { filter: drop-shadow(0 0 12px rgb(217 168 106 / 0.9)); } to { filter: none; } }
-    .hero .lede { margin-top: 1.4rem; font-size: clamp(1.05rem, 1.7vw, 1.25rem); color: var(--slate); }
+    .hero .lede { margin-top: 1.4rem; font-size: clamp(1.25rem, 2.3vw, 1.65rem); color: var(--cream); }
+    .lede span { display: inline-block; }
     .lede { margin: 1.25rem auto 0; max-width: 40rem; color: var(--slate); font-size: clamp(1.05rem, 1.8vw, 1.25rem); line-height: 1.5; text-wrap: balance; }
-    .brew-row { margin: 0.25rem 0 1.75rem; }
-    @media (max-width: 640px) { .brew-row { display: none; } }
-    .btn.round { width: 2.97em; height: 2.97em; padding: 0; justify-content: center; border-radius: 50%; }
-    .btn.round svg { width: 1.25rem; height: 1.25rem; }
     .actions { align-items: center; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 0.5rem; }
-    .fine { margin: 1rem 0 0; font: 400 0.78rem/1.5 var(--mono); color: var(--dim); }
-    .fine a { color: var(--slate); }
+    .under { margin: 1.1rem 0 0; font-size: 0.95rem; color: var(--slate); }
     #status { min-height: 1.5em; margin: -1.25rem auto 0; font: 500 0.78rem/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
     #status kbd {
       display: inline-block; margin: 0 0.35em; padding: 0.25em 0.55em 0.2em; border-radius: 6px;
@@ -144,11 +134,9 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
       #heard li:first-child { animation: arrive 0.5s var(--ease); }
       @keyframes arrive { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
     }
-    #key { display: flex; gap: 0.75rem; max-width: 26rem; margin: 1.5rem 0 0; }
+    #key { display: flex; gap: 0.75rem; max-width: 26rem; margin: 0 auto 1.25rem; }
     #key[hidden] { display: none; }
     #key input { flex: 1; min-width: 0; font: 400 0.9rem/1 var(--mono); color: var(--cream); background: var(--panel); border: 1px solid var(--hair); border-radius: 999px; padding: 0.7rem 1rem; }
-    button.plain { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); background: none; border: 1px solid var(--hair); border-radius: 999px; padding: 0.7rem 1rem; cursor: pointer; }
-    .demo-note { margin: 2rem 0 0; max-width: 38rem; font-size: 0.95rem; line-height: 1.6; color: var(--dim); }
     code { font-family: var(--mono); font-size: 0.92em; overflow-wrap: anywhere; }
 
     /* ---- sections ---- */
@@ -160,24 +148,12 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
     .intro { margin: 1rem 0 0; max-width: 34rem; color: var(--slate); font-size: 1.1rem; }
 
 
-    .spec { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 2rem 0 0; font: 400 0.98rem/1.5 var(--sans); color: var(--slate); font-variant-numeric: tabular-nums; }
-    .spec b { font: 500 1em/1 var(--mono); color: var(--cream); }
-    .spec span:first-child b { color: var(--gold); }
-    .spec a { color: inherit; text-underline-offset: 3px; }
+    .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(2rem, 4vw, 3.25rem) clamp(2rem, 6vw, 5rem); margin: 0; }
+    .points dt { font: 700 1.35rem/1.2 var(--display); letter-spacing: 0.05em; color: var(--cream); }
+    .points dd { margin: 0.75rem 0 0; max-width: 28rem; color: var(--slate); font-size: 1.1rem; }
 
-    .shot { position: relative; border-radius: 16px; padding: 10px; background: var(--ground-2); border: 1px solid var(--hair); }
+    .shot { position: relative; margin: clamp(3rem, 6vw, 5rem) 0 0; border-radius: 16px; padding: 10px; background: var(--ground-2); border: 1px solid var(--hair); }
     .shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
-    .app-grid { display: block; }
-    .app-grid figure, .pieces figure { margin: 0; }
-    .app-grid figcaption, .pieces figcaption { margin-top: 0.85rem; font-size: 0.95rem; color: var(--slate); }
-    .shot figcaption { padding: 0 0.25rem 0.25rem; }
-    .pieces { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); align-items: end; }
-    .pieces img { display: block; width: 100%; height: auto; }
-    @media (max-width: 860px) { .pieces { grid-template-columns: minmax(0, 1fr); } }
-
-
-
-
     /* ---- the scene: a Mac screen ---- */
     /* The scene is a 1440 by 900 point Mac screen, drawn to scale: 1em is 13pt,
        the menu bar's text, so every size below is the real one. */
@@ -272,12 +248,6 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
     /* section variety */
     .scene-wrap.wide { margin-top: 3.5rem; }
 
-    .band { background: #0d0e12; border-top-color: #1d1f27; }
-    .band pre { background: #08090c; overflow-x: auto; }
-
-    /* comparison */
-
-
     /* faq */
     .faq-wrap { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 5rem); }
     .faq details { border-top: 1px solid var(--hair); }
@@ -305,18 +275,15 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
       .hero-inner > :nth-child(2) { animation-delay: 0.08s; }
       .hero-inner > :nth-child(3) { animation-delay: 0.16s; }
       .hero-inner > .stage { animation: bloom 1.6s var(--ease) 0.2s both; }
-      .hero-inner > .actions, .hero-inner > .fine { animation-delay: 0.45s; }
+      .hero-inner > .actions, .hero-inner > .under { animation-delay: 0.45s; }
       @keyframes enter { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
       @keyframes bloom { from { opacity: 0; transform: scale(0.82); filter: blur(10px); } }
       @supports (animation-timeline: view()) {
         /* Sections: heading, then copy, then the visual, each easing into place. */
-        section.block h2, .closing h2 {
+        section.block h2 {
           animation: rise both var(--ease); animation-timeline: view(); animation-range: entry 0% entry 70%;
         }
-        section.block .intro, .closing .actions {
-          animation: rise both var(--ease); animation-timeline: view(); animation-range: entry 0% entry 70%;
-        }
-        .screen, .shot, section.block pre, .spec {
+        .screen, .points, .shot {
           animation: rise both var(--ease); animation-timeline: view(); animation-range: entry 0% entry 70%;
         }
         @keyframes rise { from { transform: translateY(16px); opacity: 0; } }
@@ -324,21 +291,8 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
       }
     }
 
-    /* developers */
     .hero:has(#stone.listening) #status { color: var(--gold); }
     .hero:has(#stone.thinking) #status { color: var(--cream); }
-
-    pre { margin: 2rem 0 0; padding: 1.25rem 1.4rem; border-radius: 14px; background: #0d0e12; border: 1px solid var(--hair); overflow-x: auto; font: 400 0.85rem/1.7 var(--mono); color: var(--cream); }
-    .dev-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
-
-    /* closing */
-    .closing { text-align: center; padding: clamp(5rem, 10vw, 8rem) 0; border-top: 1px solid var(--hair); }
-    .closing h2 { margin-inline: auto; font: 700 clamp(2rem, 4.4vw, 3.4rem)/1.15 var(--display); letter-spacing: 0.05em; }
-    .closing .actions.closing-actions { margin-top: 2.75rem; }
-
-    .credits { margin-top: 2.5rem; }
-    .credits p { margin: 0; padding-top: 1.5rem; border-top: 1px solid var(--hair); font-size: 0.82rem; }
-    .credits a { color: var(--slate); }
 
     @media (max-width: 600px) {
       #status { height: 3em; }
@@ -356,7 +310,7 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
           <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="4" height="16" rx="2" fill="currentColor"/><rect x="8" y="7" width="4" height="6" rx="2" fill="#d9a86a"/><rect x="14" y="2" width="4" height="16" rx="2" fill="currentColor"/></svg>
           <span aria-hidden="true">eyra</span>
         </h1>
-        <p class="lede">Free, open source voice to text that never leaves your computer.</p>
+        <p class="lede">Hold a key, talk, let go. <span>It types where your cursor is.</span></p>
 
         <div class="stage">
           <canvas id="orb" aria-hidden="true"></canvas>
@@ -366,20 +320,14 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
         </div>
         <p id="status" role="status" aria-live="polite"></p>
         <ol id="heard" aria-label="What Heyra heard" reversed></ol>
-        <div class="brew-row">
-          <code class="brew"><span>$</span> brew install --cask alcun/tap/heyra
-            <button type="button" id="copy-brew" aria-label="Copy the install command">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M5.5 5.5h7v7h-7zM10.5 5.5v-2h-7v7h2"/></svg>
-            </button>
-          </code>
-        </div>
+        <form id="key" hidden>
+          <input type="password" autocomplete="off" spellcheck="false" placeholder="Heyra key" aria-label="Heyra key" />
+          <button class="btn ghost small" type="submit">Use key</button>
+        </form>
         <div class="actions" id="download">
-          <Download>
-          <a class="btn ghost round" href={MAC_CODE} aria-label="Heyra on GitHub">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-          </Download>
+          <Download />
         </div>
+        <p class="under">Free and <a href={MAC_CODE}>open source</a>, for Mac, Windows and Linux</p>
 
       </div>
       <a class="scroll" href="#how" aria-label="Scroll to see more">
@@ -391,7 +339,6 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
       <div class="wrap">
         <div class="head">
           <h2 id="scene-title">Talk anywhere you can type</h2>
-          <p class="intro">Hold fn in any app and say it. Let go, and it's typed where your cursor is.</p>
         </div>
         <div class="scene-wrap wide">
         <div class="screen" id="scene" role="img" aria-label="A Mac screen with Notes and a terminal. The Heyra dot sits above the Dock; when fn is held it grows into the orb, and the spoken sentence appears in whichever window is in front.">
@@ -420,61 +367,22 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
           <canvas class="scene-orb" aria-hidden="true"></canvas>
           <div class="dock" aria-hidden="true"><img src="/dock/finder.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/safari.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/notes.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/terminal.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/claude.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/heyra.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/settings.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /></div>
         </div>
-        <div class="keys" aria-hidden="true"><div class="fnkey">fn</div><span>Hold</span></div>
-        </div>
-        <p class="spec">
-          <span><b>0.5 s</b> from letting go to text</span>
-          <span><b>5.6%</b> of words wrong, <a href="/bench">on the bench</a></span>
-          <span><b>25</b> languages</span>
-          <span><b>0 bytes</b> of your voice leave your computer</span>
-        </p>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="app-title">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="app-title">It stays out of your way</h2>
-          <p class="intro">A small native app, written in Rust. Use any microphone, keep every take on your computer, and teach it the words it gets wrong.</p>
-        </div>
-        <div class="app-grid">
-          <figure class="shot">
-            <img src="/app-models.webp" width="2000" height="1334" alt="Heyra's Home with the voice model menu open: Bark 3.0 Clean in use, Fluid Speech Mini and Parakeet v3 on this Mac, and today's words below." loading="lazy" decoding="async" />
-            <figcaption>Four voice models: tidy English, every word, meetings and calls, or 25 languages</figcaption>
-          </figure>
-        </div>
-        <div class="pieces">
-            <figure>
-              <img src="/words-box.webp" width="1124" height="160" alt="The words box above the dot, showing a sentence as it's spoken." loading="lazy" decoding="async" />
-              <figcaption>Your words show above the dot while you talk</figcaption>
-            </figure>
-            <figure>
-              <img src="/copy-card.webp" width="924" height="132" alt="A card reading Nowhere to type, with the take and a Copy button." loading="lazy" decoding="async" />
-              <figcaption>Nowhere to type? It holds the take for you to copy</figcaption>
-            </figure>
+        <div class="keys" aria-hidden="true"><div class="fnkey">fn</div><span>on a Mac, right Ctrl on Windows and Linux</span></div>
         </div>
       </div>
     </section>
 
-    <section class="block band" id="developers" aria-labelledby="dev-title">
+    <section class="block" id="why" aria-label="Why Heyra">
       <div class="wrap">
-        <div class="head">
-          <h2 id="dev-title">Run it on a server</h2>
-          <p class="intro">The same engine, for anything that can't run a model itself: microcontrollers, web pages, scripts and agents. Send a WAV, get the words back. Use this one, or host your own with Docker.</p>
-        </div>
-        <div>
-          <pre><code id="curl">{curl}</code></pre>
-          <div class="dev-links">
-            <a class="btn ghost small" href={`${SERVER_CODE}#run-it`}>Host it yourself</a>
-            <a class="btn ghost small" href="/llms.txt">llms.txt</a>
-            <button id="forget" class="btn ghost small" type="button">Use a key in the demo</button>
-          </div>
-          <form id="key" hidden>
-            <input type="password" autocomplete="off" spellcheck="false" placeholder="Heyra key" aria-label="Heyra key" />
-            <button class="btn ghost small" type="submit">Use key</button>
-          </form>
-          <p class="demo-note">The orb at the top of this page is a live demo. It sends your clip to this server, which writes it down and doesn't keep it. The app sends nothing at all.</p>
-        </div>
+        <dl class="points">
+          <div><dt>Free</dt><dd>Open source and MIT licensed. No account and no paid tier.</dd></div>
+          <div><dt>Private</dt><dd>Your voice never leaves your computer. It works with no internet at all.</dd></div>
+          <div><dt>Fast</dt><dd>Text about half a second after you let go, however long you talked.</dd></div>
+          <div><dt>25 languages</dt><dd>English and 24 more from across Europe. <a href="/bench">See how the models compare</a>.</dd></div>
+        </dl>
+        <figure class="shot">
+          <img src="/app-models.webp" width="2000" height="1334" alt="Heyra's Home with the voice model menu open and today's words below." loading="lazy" decoding="async" />
+        </figure>
       </div>
     </section>
 
@@ -497,14 +405,6 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
       </div>
     </section>
 
-    <section class="closing" aria-labelledby="end-title">
-      <div class="wrap">
-        <h2 id="end-title">Talk to your computer</h2>
-        <div class="actions closing-actions">
-          <Download />
-        </div>
-      </div>
-    </section>
   </main>
 
   <Footer />

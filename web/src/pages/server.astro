@@ -1,0 +1,64 @@
+---
+// Running the speech engine as a server: for anything that can't run a model itself.
+import "../styles/base.css";
+import Analytics from "../components/Analytics.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const SERVER_CODE = "https://github.com/alcun/heyra";
+const analyticsKey = import.meta.env.HEYRA_LOGGERLIZARD_KEY;
+const site = Astro.site;
+const canonical = site ? new URL("/server", site).href : undefined;
+const curl = `curl http://localhost:3000/v1/transcribe \\
+  --data-binary @clip.wav
+
+{ "text": "Draw me a cat in a hat.", "seconds": 2.4, "ms": 231 }`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Run Heyra on a server · Speech to text API</title>
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta name="description" content="Heyra's speech engine as a small self-hosted API. Send a WAV, get the words back. Open source, runs with Docker." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#121318" />
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+  {analyticsKey && <Analytics publicKey={analyticsKey} />}
+  <style>
+    main { padding: 10rem 0 6rem; min-height: 75svh; }
+    h1 { margin: 0; font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1.15; text-wrap: balance; }
+    .intro { margin: 1.1rem 0 0; max-width: 40rem; color: var(--slate); font-size: 1.1rem; }
+    pre { margin: 2.5rem 0 0; padding: 1.25rem 1.4rem; border-radius: 14px; background: #0d0e12; border: 1px solid var(--hair); overflow-x: auto; font: 400 0.85rem/1.7 var(--mono); }
+    .links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
+    h2 { margin: 4rem 0 0; font-size: 1.3rem; }
+    form { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    input { flex: 0 1 20rem; min-width: 0; font: 400 0.9rem/1 var(--mono); color: var(--cream); background: var(--panel); border: 1px solid var(--hair); border-radius: 999px; padding: 0.7rem 1rem; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <Header />
+  <main>
+    <div class="wrap">
+      <h1>Run it on a server</h1>
+      <p class="intro">The same engine, for anything that can't run a model itself: microcontrollers, web pages, scripts and agents. Send a WAV, get the words back. Use this one, or host your own with Docker.</p>
+      <pre><code id="curl">{curl}</code></pre>
+      <div class="links">
+        <a class="btn primary small" href={`${SERVER_CODE}#run-it`}>Host it yourself</a>
+        <a class="btn ghost small" href="/llms.txt">llms.txt</a>
+      </div>
+      <h2>Have a key?</h2>
+      <p class="intro" id="key-note" role="status">Save it here and the demo on the home page takes longer clips. It stays in this browser.</p>
+      <form id="key">
+        <input type="password" autocomplete="off" spellcheck="false" placeholder="Heyra key" aria-label="Heyra key" />
+        <button class="btn ghost small" type="submit">Save key</button>
+        <button class="btn ghost small" type="button" id="forget" hidden>Forget key</button>
+      </form>
+    </div>
+  </main>
+  <Footer />
+  <script src="/server.js" type="module" is:inline></script>
+</body>
+</html>
