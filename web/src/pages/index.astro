@@ -102,6 +102,8 @@ const curl = `curl http://localhost:3000/v1/transcribe \\
     /* Down to the rest: a chevron, no word. */
     .scroll { position: absolute; left: 0; right: 0; margin-inline: auto; bottom: 1.5rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--dim); transition: color 0.2s ease; }
     .scroll:hover { color: var(--cream); }
+    /* Short windows: the download links reach down to it. */
+    @media (max-height: 920px) { .scroll { display: none; } }
     .scroll svg { width: 1.4rem; height: 1.4rem; }
     /* The orb lands as the dot above the Dock: one gold pulse. */
     .orb-landed .scene-orb { animation: landed 1s ease-out 1; }
