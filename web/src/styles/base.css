@@ -70,6 +70,7 @@ header.bar nav a:not(.btn):hover, header.bar nav a[aria-current="page"] { color:
   header.bar nav .btn { padding: 0.7rem; }
 }
 
+.btn[hidden] { display: none; }
 .btn {
   display: inline-flex; align-items: center; gap: 0.6rem; border-radius: 999px;
   padding: 0.85rem 1.4rem; font: 500 0.95rem/1 var(--sans); text-decoration: none; cursor: pointer;
