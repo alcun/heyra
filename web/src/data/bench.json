@@ -248,23 +248,23 @@
       "name": "Parakeet v3",
       "by": "NVIDIA",
       "langs": "25 languages",
-      "note": "Parakeet TDT 0.6B v3",
+      "note": "Parakeet TDT 0.6B v3, rebuilt December 2026",
       "license": "CC BY 4.0",
       "heyra": true,
-      "mb": 670,
+      "mb": 672,
       "speed": 12,
-      "average": 8.33,
-      "meant": 7.77,
+      "average": 7.13,
+      "meant": 6.63,
       "v": {
-        "ami": 13.78,
-        "disfluency": 4.73,
-        "disfluency-meant": 18,
-        "earnings22": 13.81,
-        "gigaspeech": 11.68,
-        "librispeech-clean": 2.38,
-        "librispeech-other": 4.52,
-        "spgispeech": 6.91,
-        "voxpopuli": 5.19
+        "ami": 10.45,
+        "disfluency": 3.29,
+        "disfluency-meant": 16.73,
+        "earnings22": 13.55,
+        "gigaspeech": 10.16,
+        "librispeech-clean": 2.14,
+        "librispeech-other": 3.62,
+        "spgispeech": 5.97,
+        "voxpopuli": 4.04
       }
     },
     {
@@ -3834,7 +3834,7 @@
         },
         {
           "id": "parakeet-v3",
-          "wrong": 0,
+          "wrong": 1,
           "ops": [
             [
               "k",
@@ -3873,8 +3873,8 @@
               "the"
             ],
             [
-              "k",
-              "center"
+              "s",
+              "centre"
             ],
             [
               "k",
@@ -5531,78 +5531,78 @@
         },
         {
           "id": "parakeet-v3",
-          "wrong": 23,
+          "wrong": 7,
           "ops": [
             [
-              "m",
-              "hmm"
+              "s",
+              "mm"
             ],
             [
-              "m",
+              "k",
               "yeah"
             ],
             [
-              "m",
+              "k",
               "i"
             ],
             [
-              "m",
+              "k",
               "think"
             ],
             [
-              "m",
+              "k",
               "maybe"
             ],
             [
-              "m",
+              "k",
               "seventy"
             ],
             [
-              "m",
+              "k",
               "percent"
             ],
             [
-              "m",
+              "k",
               "is"
             ],
             [
-              "m",
+              "k",
               "a"
             ],
             [
-              "m",
+              "k",
               "unique"
             ],
             [
-              "m",
+              "k",
               "uh"
             ],
             [
-              "m",
+              "k",
               "uh"
             ],
             [
-              "m",
+              "k",
               "remote"
             ],
             [
-              "m",
+              "k",
               "controller"
             ],
             [
-              "m",
+              "k",
               "and"
             ],
             [
-              "m",
+              "k",
               "thirty"
             ],
             [
-              "m",
+              "k",
               "percent"
             ],
             [
-              "m",
+              "k",
               "is"
             ],
             [
@@ -5622,12 +5622,12 @@
               "of"
             ],
             [
-              "s",
-              "hm"
+              "m",
+              "like"
             ],
             [
-              "k",
-              "yeah"
+              "s",
+              "unique"
             ]
           ]
         },
@@ -7672,7 +7672,7 @@
         },
         {
           "id": "parakeet-v3",
-          "wrong": 14,
+          "wrong": 17,
           "ops": [
             [
               "k",
@@ -7748,23 +7748,23 @@
             ],
             [
               "s",
-              "fund"
+              "bank"
             ],
             [
               "k",
               "deposits"
             ],
             [
-              "k",
-              "in"
+              "s",
+              "and"
             ],
             [
-              "k",
-              "three"
+              "s",
+              "t"
             ],
             [
-              "k",
-              "months"
+              "s",
+              "bonds"
             ],
             [
               "k",
@@ -7796,7 +7796,7 @@
             ],
             [
               "s",
-              "losses"
+              "zlattec"
             ],
             [
               "k",
@@ -7848,7 +7848,7 @@
             ],
             [
               "a",
-              "dollars"
+              "zlatic"
             ]
           ]
         },
@@ -10133,7 +10133,7 @@
         },
         {
           "id": "parakeet-v3",
-          "wrong": 5,
+          "wrong": 4,
           "ops": [
             [
               "a",
@@ -10216,12 +10216,12 @@
               "uh"
             ],
             [
-              "m",
-              "two"
+              "s",
+              "today's"
             ],
             [
               "s",
-              "today"
+              "uh"
             ],
             [
               "k",
@@ -10288,7 +10288,7 @@
               "could"
             ],
             [
-              "m",
+              "k",
               "be"
             ],
             [
