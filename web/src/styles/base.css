@@ -62,7 +62,7 @@ header.bar nav a:not(.btn):hover, header.bar nav a[aria-current="page"] { color:
   header.bar .mark svg { width: 1.15rem; height: 1.15rem; }
   header.bar .mark span { font-size: 1.15rem; }
   header.bar nav { gap: 0.8rem; font-size: 0.85rem; }
-  header.bar nav .nav-github { display: none; }
+  header.bar nav .nav-github, header.bar nav .nav-server { display: none; }
   header.bar nav .btn { font-size: 0.82rem; padding: 0.7rem 0.85rem; gap: 0.35rem; }
 }
 @media (max-width: 350px) {

@@ -1,0 +1,60 @@
+---
+// Every system's download, with the one thing to know about installing each.
+import "../styles/base.css";
+import { downloads } from "../data/downloads";
+import Analytics from "../components/Analytics.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const CODE = "https://github.com/alcun/heyra-desktop";
+const analyticsKey = import.meta.env.HEYRA_LOGGERLIZARD_KEY;
+const site = Astro.site;
+const canonical = site ? new URL("/download", site).href : undefined;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download Heyra for Mac, Windows and Linux</title>
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta name="description" content="Download Heyra, free offline dictation for Mac, Windows and Linux." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#121318" />
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+  {analyticsKey && <Analytics publicKey={analyticsKey} />}
+  <style>
+    main { padding: 10rem 0 6rem; min-height: 75svh; }
+    h1 { margin: 0 0 3rem; font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1.15; }
+    .system { display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; gap: 0.5rem 2rem; align-items: start; padding: 2rem 0; border-top: 1px solid var(--hair); }
+    h2 { margin: 0; font-size: 1.35rem; line-height: 1.5; }
+    .about p { margin: 0 0 0.6rem; max-width: 34rem; color: var(--slate); }
+    .about p:first-child { color: var(--cream); }
+    code { font: 400 0.82rem/1.6 var(--mono); overflow-wrap: anywhere; }
+    .notes { margin: 0; padding-top: 2rem; border-top: 1px solid var(--hair); color: var(--slate); }
+    @media (max-width: 760px) { .system { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } .system .btn { justify-self: start; } }
+  </style>
+</head>
+<body>
+  <Header current="download" />
+  <main>
+    <div class="wrap">
+      <h1>Download</h1>
+      {downloads.map(({ os, name, href, needs }) => (
+        <section class="system" id={os}>
+          <h2>{name}</h2>
+          <div class="about">
+            <p>{needs}</p>
+            {os === "mac" && <p>Or with Homebrew: <code>brew install --cask alcun/tap/heyra</code></p>}
+            {os === "windows" && <p>Windows will warn you, as Heyra isn't signed there yet. Choose More info, then Run anyway.</p>}
+            {os === "linux" && <p>Make the file executable and open it. Setup asks for your password once, to let Heyra see the key you hold. That lets your other apps read the keyboard too.</p>}
+          </div>
+          <a class="btn primary" href={href} aria-label={`Download for ${name}`}>Download</a>
+        </section>
+      ))}
+      <p class="notes">The first start fetches a voice model, 300 to 490 MB. The orb and live words are on the Mac only for now. <a href={`${CODE}/releases`}>Older versions</a></p>
+    </div>
+  </main>
+  <Footer />
+</body>
+</html>

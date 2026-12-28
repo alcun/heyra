@@ -15,9 +15,9 @@ const credit = import.meta.env.HEYRA_CREDIT_URL;
         {credit && <p class="made">Made by <a href={credit}>{new URL(credit).host}</a></p>}
       </div>
       <nav class="foot-cols" aria-label="Footer">
-        <div><p class="label">App</p><a href="/#download">Download</a><a href={MAC_CODE}>Source</a><a href={`${MAC_CODE}/releases`}>Releases</a></div>
+        <div><p class="label">App</p><a href="/download">Download</a><a href={MAC_CODE}>Source</a><a href={`${MAC_CODE}/releases`}>Releases</a></div>
         <div><p class="label">Server</p><a href={SERVER_CODE}>Source</a><a href="/llms.txt">llms.txt</a><a href="/server">API</a></div>
-        <div><p class="label">More</p><a href="/#faq">FAQ</a><a href={`${MAC_CODE}/issues`}>Contact</a></div>
+        <div><p class="label">More</p><a href="/bench">Bench</a><a href={`${MAC_CODE}/issues`}>Contact</a></div>
       </nav>
     </div>
   </footer>

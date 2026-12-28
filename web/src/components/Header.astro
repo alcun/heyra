@@ -1,7 +1,7 @@
 ---
 // The top of every page: a floating pill with the mark and name, the links, and Download.
 interface Props {
-  current?: "bench";
+  current?: "bench" | "download" | "server";
   hideInHero?: boolean;
 }
 const { current, hideInHero = false } = Astro.props;
@@ -14,8 +14,9 @@ const CODE = "https://github.com/alcun/heyra-desktop";
   </a>
   <nav aria-label="Main">
     <a href="/bench" aria-current={current === "bench" ? "page" : undefined}>Bench</a>
+    <a class="nav-server" href="/server" aria-current={current === "server" ? "page" : undefined}>Server</a>
     <a class="nav-github" href={CODE}>GitHub</a>
-    <a class="btn primary small" href="/#download">
+    <a class="btn primary small" href="/download">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 0 1 1.06-1.06l2.22 2.22V2.25A.75.75 0 0 1 8 1.5zM2.75 12a.75.75 0 0 1 .75.75v.75h9v-.75a.75.75 0 0 1 1.5 0v1.5a.75.75 0 0 1-.75.75H2.75A.75.75 0 0 1 2 14.25v-1.5a.75.75 0 0 1 .75-.75z"/></svg>
       <span>Download</span>
     </a>

@@ -4,7 +4,6 @@
 import "../styles/base.css";
 
 const MAC_CODE = "https://github.com/alcun/heyra-desktop";
-import { homeFaq as faq } from "../data/faq";
 import Analytics from "../components/Analytics.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -45,10 +44,6 @@ const og = site ? new URL("/og.jpg", site).href : undefined;
     license: "https://opensource.org/licenses/MIT", codeRepository: MAC_CODE,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   })} />
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org", "@type": "FAQPage",
-    mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-  })} />
   <style is:global>
     /* ---- hero ---- */
     .hero {
@@ -76,14 +71,6 @@ const og = site ? new URL("/og.jpg", site).href : undefined;
     .stage { position: relative; width: min(22rem, 70vw, 34svh); aspect-ratio: 1; margin: 1rem auto -1rem; }
     #orb { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     #orb.no-gl { background: radial-gradient(circle at 50% 50%, #000 0 33%, rgb(217 168 106 / 0.18) 34%, transparent 60%); border-radius: 50%; }
-    #stone {
-      position: absolute; inset: 21%; border-radius: 50%; border: 0; background: transparent; cursor: pointer;
-      touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-      transition: transform 0.2s ease;
-    }
-    #stone:disabled { cursor: default; }
-    #stone.held { transform: scale(0.98); }
-    #stone .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     h1 {
       margin: 0; font: 700 clamp(1.9rem, 4.2vw, 3.6rem)/1.12 var(--display);
       letter-spacing: 0.05em; text-wrap: balance;
@@ -103,40 +90,9 @@ const og = site ? new URL("/og.jpg", site).href : undefined;
     .orb-landed .scene-orb { animation: landed 1s ease-out 1; }
     @keyframes landed { 30% { filter: drop-shadow(0 0 12px rgb(217 168 106 / 0.9)); } to { filter: none; } }
     .hero .lede { margin-top: 1.4rem; font-size: clamp(1.25rem, 2.3vw, 1.65rem); color: var(--cream); }
-    .lede span { display: inline-block; }
     .lede { margin: 1.25rem auto 0; max-width: 40rem; color: var(--slate); font-size: clamp(1.05rem, 1.8vw, 1.25rem); line-height: 1.5; text-wrap: balance; }
-    .actions { align-items: center; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 0.5rem; }
+    .actions { align-items: center; position: relative; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 2.5rem; }
     .under { margin: 1.1rem 0 0; font-size: 0.95rem; color: var(--slate); }
-    #status { min-height: 1.5em; margin: -1.25rem auto 0; font: 500 0.78rem/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
-    #status kbd {
-      display: inline-block; margin: 0 0.35em; padding: 0.25em 0.55em 0.2em; border-radius: 6px;
-      background: linear-gradient(#25272f, #1b1d23); border: 1px solid #353845; box-shadow: 0 2px 0 #0b0c10;
-      font: 500 0.95em/1 var(--mono); color: var(--cream); letter-spacing: 0.04em; text-transform: none;
-    }
-    #status::before {
-      content: ""; display: inline-block; width: 0.45rem; height: 0.45rem; margin-right: 0.6rem; vertical-align: 0.08em;
-      border-radius: 50%; background: var(--dim);
-    }
-    body[data-demo="up"] #status::before { background: #8fbf8a; box-shadow: 0 0 10px rgb(143 191 138 / 0.6); }
-    body[data-demo="down"] #status::before { background: #c9705a; }
-    .hero:has(#stone.listening) #status::before { background: var(--gold); box-shadow: 0 0 12px rgb(217 168 106 / 0.8); }
-    /* The newest take is large, the one before it small and dim. */
-    #heard { list-style: none; padding: 0; margin: 0.4rem auto 0; max-width: 40rem; height: 4.2rem; overflow: hidden; }
-    #heard li { display: none; }
-    #heard li q { quotes: none; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: copy; }
-    #heard li:first-child { display: block; color: var(--cream); }
-    #heard li:first-child q { font: 500 clamp(1.1rem, 2.4vw, 1.4rem)/1.35 var(--sans); letter-spacing: -0.01em; }
-    #heard li:first-child span { display: block; margin-top: 0.3rem; font: 400 0.75rem/1.4 var(--mono); color: var(--slate); }
-    #heard li:nth-child(2) { display: block; margin-top: 0.6rem; color: var(--dim); }
-    #heard li:nth-child(2) q { font: 400 1rem/1.5 var(--sans); }
-    #heard li:nth-child(2) span { display: none; }
-    @media (prefers-reduced-motion: no-preference) {
-      #heard li:first-child { animation: arrive 0.5s var(--ease); }
-      @keyframes arrive { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
-    }
-    #key { display: flex; gap: 0.75rem; max-width: 26rem; margin: 0 auto 1.25rem; }
-    #key[hidden] { display: none; }
-    #key input { flex: 1; min-width: 0; font: 400 0.9rem/1 var(--mono); color: var(--cream); background: var(--panel); border: 1px solid var(--hair); border-radius: 999px; padding: 0.7rem 1rem; }
     code { font-family: var(--mono); font-size: 0.92em; overflow-wrap: anywhere; }
 
     /* ---- sections ---- */
@@ -246,26 +202,7 @@ const og = site ? new URL("/og.jpg", site).href : undefined;
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     /* section variety */
-    .scene-wrap.wide { margin-top: 3.5rem; }
-
-    /* faq */
-    .faq-wrap { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 5rem); }
-    .faq details { border-top: 1px solid var(--hair); }
-    .faq details:last-child { border-bottom: 1px solid var(--hair); }
-    .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; font: 500 1.05rem/1.4 var(--sans); color: var(--cream); }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: "+"; font: 400 1.2rem/1 var(--mono); color: var(--gold); transition: transform 0.25s ease; }
-    .faq details[open] summary::after { transform: rotate(45deg); }
-    .faq summary:hover { color: #fff; }
-    .faq-side { position: sticky; top: 7rem; }
-    .ask { margin: 1rem 0 0; color: var(--dim); font-size: 0.95rem; }
-    .ask a { color: var(--slate); text-underline-offset: 3px; }
-    .ask a:hover { color: var(--cream); }
-    .faq summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
-    @media (prefers-reduced-motion: no-preference) { .faq details[open] p { animation: answer 0.35s var(--ease); } }
-    @keyframes answer { from { opacity: 0; transform: translateY(-4px); } }
-    .faq details p { margin: 0 0 1.2rem; max-width: 38rem; color: var(--slate); }
-    @media (max-width: 860px) { .faq-wrap { grid-template-columns: minmax(0, 1fr); } }
+    .scene-wrap.wide { margin-top: 0; }
 
     /* motion: one entrance for the hero, a gentle rise as sections scroll in.
        The rise is movement only, never transparency, so a section is always fully
@@ -291,12 +228,6 @@ const og = site ? new URL("/og.jpg", site).href : undefined;
       }
     }
 
-    .hero:has(#stone.listening) #status { color: var(--gold); }
-    .hero:has(#stone.thinking) #status { color: var(--cream); }
-
-    @media (max-width: 600px) {
-      #status { height: 3em; }
-    }
   </style>
 </head>
 <body>
@@ -310,24 +241,15 @@ const og = site ? new URL("/og.jpg", site).href : undefined;
           <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="4" height="16" rx="2" fill="currentColor"/><rect x="8" y="7" width="4" height="6" rx="2" fill="#d9a86a"/><rect x="14" y="2" width="4" height="16" rx="2" fill="currentColor"/></svg>
           <span aria-hidden="true">eyra</span>
         </h1>
-        <p class="lede">Hold a key, talk, let go. <span>It types where your cursor is.</span></p>
+        <p class="lede">Talk anywhere you can type</p>
 
         <div class="stage">
           <canvas id="orb" aria-hidden="true"></canvas>
-          <button id="stone" type="button" aria-describedby="status">
-            <span class="sr">Hold to talk</span>
-          </button>
         </div>
-        <p id="status" role="status" aria-live="polite"></p>
-        <ol id="heard" aria-label="What Heyra heard" reversed></ol>
-        <form id="key" hidden>
-          <input type="password" autocomplete="off" spellcheck="false" placeholder="Heyra key" aria-label="Heyra key" />
-          <button class="btn ghost small" type="submit">Use key</button>
-        </form>
         <div class="actions" id="download">
           <Download />
         </div>
-        <p class="under">Free and <a href={MAC_CODE}>open source</a>, for Mac, Windows and Linux</p>
+        <p class="under"><a href="/download">Other systems</a></p>
 
       </div>
       <a class="scroll" href="#how" aria-label="Scroll to see more">
@@ -335,11 +257,8 @@ const og = site ? new URL("/og.jpg", site).href : undefined;
       </a>
     </section>
 
-    <section class="block scene-block" id="how" aria-labelledby="scene-title">
+    <section class="block scene-block" id="how" aria-label="Heyra in use">
       <div class="wrap">
-        <div class="head">
-          <h2 id="scene-title">Talk anywhere you can type</h2>
-        </div>
         <div class="scene-wrap wide">
         <div class="screen" id="scene" role="img" aria-label="A Mac screen with Notes and a terminal. The Heyra dot sits above the Dock; when fn is held it grows into the orb, and the spoken sentence appears in whichever window is in front.">
           <div class="menubar" aria-hidden="true">
@@ -367,7 +286,7 @@ const og = site ? new URL("/og.jpg", site).href : undefined;
           <canvas class="scene-orb" aria-hidden="true"></canvas>
           <div class="dock" aria-hidden="true"><img src="/dock/finder.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/safari.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/notes.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/terminal.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/claude.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/heyra.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /><img src="/dock/settings.webp" width="128" height="128" alt="" loading="lazy" decoding="async" /></div>
         </div>
-        <div class="keys" aria-hidden="true"><div class="fnkey">fn</div><span>on a Mac, right Ctrl on Windows and Linux</span></div>
+        <div class="keys" aria-hidden="true"><div class="fnkey">fn</div><span>Right Ctrl on Windows and Linux</span></div>
         </div>
       </div>
     </section>
@@ -375,10 +294,10 @@ const og = site ? new URL("/og.jpg", site).href : undefined;
     <section class="block" id="why" aria-label="Why Heyra">
       <div class="wrap">
         <dl class="points">
-          <div><dt>Free</dt><dd>Open source and MIT licensed. No account and no paid tier.</dd></div>
-          <div><dt>Private</dt><dd>Your voice never leaves your computer. It works with no internet at all.</dd></div>
-          <div><dt>Fast</dt><dd>Text about half a second after you let go, however long you talked.</dd></div>
-          <div><dt>25 languages</dt><dd>English and 24 more from across Europe. <a href="/bench">See how the models compare</a>.</dd></div>
+          <div><dt>Free</dt><dd>Open source, no account.</dd></div>
+          <div><dt>Private</dt><dd>Runs on your computer, even offline.</dd></div>
+          <div><dt>Fast</dt><dd>Your words land in about half a second.</dd></div>
+          <div><dt>25 languages</dt><dd><a href="/bench">Compare the voice models</a></dd></div>
         </dl>
         <figure class="shot">
           <img src="/app-models.webp" width="2000" height="1334" alt="Heyra's Home with the voice model menu open and today's words below." loading="lazy" decoding="async" />
@@ -386,32 +305,12 @@ const og = site ? new URL("/og.jpg", site).href : undefined;
       </div>
     </section>
 
-    <section class="block" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq-wrap">
-        <div>
-          <div class="faq-side">
-            <h2 id="faq-title">Questions</h2>
-            <p class="ask">Something else? <a href="https://github.com/alcun/heyra-desktop/issues">Ask on GitHub</a></p>
-          </div>
-        </div>
-        <div class="faq">
-          {faq.map(([q, a]) => (
-            <details name="faq">
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <Footer />
-  <script src="/heyra.js" type="module"></script>
+  <script src="/home.js" type="module"></script>
   <script src="/journey.js" defer></script>
   <script src="/ascii-wave.js" defer></script>
   <script src="/scene.js" type="module"></script>
-  <script src="/copy-brew.js" defer></script>
 </body>
 </html>
