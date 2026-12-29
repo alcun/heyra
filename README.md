@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/banner.webp" alt="Heyra: free, open source voice to text" width="100%"></p>
 
 <p align="center">
-  <a href="https://heyra.alcun.dev">Try it</a> ·
-  <a href="https://github.com/alcun/heyra-desktop">Mac app</a> ·
+  <a href="https://heyra.alcun.dev/server">Try it</a> ·
+  <a href="https://github.com/alcun/heyra-desktop">Desktop app</a> ·
   <a href="https://heyra.alcun.dev/llms.txt">llms.txt</a>
 </p>
 
@@ -17,8 +17,8 @@ Old Norse for "to hear".
 It runs NVIDIA's Parakeet TDT 0.6B v3 through sherpa-onnx: English and 24 other
 European languages, found automatically, in about a quarter of a second for a
 3 second clip on an ordinary cloud CPU. A small page lets you try it: hold a
-button, speak, and read what it heard. For dictation on a Mac, with nothing sent
-anywhere, use [Heyra for Mac](https://github.com/alcun/heyra-desktop).
+button, speak, and read what it heard. For dictation on your own computer, with nothing sent
+anywhere, use [Heyra for Mac, Windows and Linux](https://github.com/alcun/heyra-desktop).
 
 ## Run it
 
