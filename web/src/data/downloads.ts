@@ -7,6 +7,9 @@ export const downloads = [
 ];
 
 // Heyra Bench. Empty this list and the bench page leaves the section out.
+const BENCH = "https://github.com/alcun/heyra-bench/releases/latest/download";
 export const benchApp = [
-  { os: "windows", name: "Windows", href: "https://github.com/alcun/heyra-bench/releases/latest/download/HeyraBench.zip" },
+  { os: "mac", name: "Mac", href: `${BENCH}/HeyraBench.dmg` },
+  { os: "windows", name: "Windows", href: `${BENCH}/HeyraBench.zip` },
+  { os: "linux", name: "Linux", href: `${BENCH}/HeyraBench.AppImage` },
 ];
