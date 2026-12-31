@@ -5,7 +5,7 @@
 // The export has the numbers; this adds what the page says about each model, and
 // turns the chosen clips into small MP3s in public/bench/clips/.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const [exportPath, dataDir] = process.argv.slice(2);
@@ -58,17 +58,22 @@ const models = exp.models
   }));
 const shown = new Set(models.map((m) => m.id));
 
-// One clip per kind of speech, the one where the models differ most.
+// One clip per kind of speech, each read and chosen by a person: they play on a public page.
+// If the export lacks a chosen clip, the page keeps the one it has.
+const PICKS = { "librispeech-clean": "0042.wav", "librispeech-other": "0014.wav", ami: "0018.wav", earnings22: "0015.wav", voxpopuli: "0047.wav" };
 const KIND = { "librispeech-clean": "Audiobook", "librispeech-other": "Audiobook, hard", ami: "Meeting", earnings22: "Earnings call", voxpopuli: "Parliament" };
 const out = "public/bench/clips";
-rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-const seen = new Set();
 const clips = [];
-for (const c of exp.clips) {
-  if (seen.has(c.set) || !KIND[c.set]) continue;
-  seen.add(c.set);
-  const audio = `${c.set}-${c.file.replace(/\.wav$/, "")}.mp3`;
+for (const [set, file] of Object.entries(PICKS)) {
+  const audio = `${set}-${file.replace(/\.wav$/, "")}.mp3`;
+  const c = exp.clips.find((c) => c.set === set && c.file === file);
+  if (!c) {
+    const kept = old.listen.find((l) => l.audio === `/bench/clips/${audio}`);
+    if (!kept) throw new Error(`${set} ${file} is in neither the export nor the page`);
+    clips.push(kept);
+    continue;
+  }
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", join(dataDir, c.set, c.file), "-ac", "1", "-ar", "22050", "-b:a", "48k", join(out, audio)]);
   clips.push({
     kind: KIND[c.set],

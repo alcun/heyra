@@ -391,85 +391,45 @@
     {
       "kind": "Audiobook",
       "source": "LibriSpeech clean",
-      "secs": 10.9,
-      "audio": "/bench/clips/librispeech-clean-0022.mp3",
-      "said": "missus grey had met southerners before but not intimately and she always had in mind vividly their cruelty to poor negroes a subject she made a point of introducing forthwith",
+      "secs": 7,
+      "audio": "/bench/clips/librispeech-clean-0042.mp3",
+      "said": "come come said holmes kindly it is human to err and at least no one can accuse you of being a callous criminal",
       "takes": [
         {
           "id": "bark-3.0-clean",
-          "wrong": 2,
+          "wrong": 0,
           "ops": [
             [
-              "s",
-              "mrs"
-            ],
-            [
-              "s",
-              "gray"
+              "k",
+              "come"
             ],
             [
               "k",
-              "had"
+              "come"
             ],
             [
               "k",
-              "met"
+              "said"
             ],
             [
               "k",
-              "southerners"
+              "holmes"
             ],
             [
               "k",
-              "before"
+              "kindly"
             ],
             [
               "k",
-              "but"
+              "it"
             ],
             [
               "k",
-              "not"
+              "is"
             ],
             [
               "k",
-              "intimately"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "always"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "mind"
-            ],
-            [
-              "k",
-              "vividly"
-            ],
-            [
-              "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
+              "human"
             ],
             [
               "k",
@@ -477,89 +437,7 @@
             ],
             [
               "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "subject"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
-            ]
-          ]
-        },
-        {
-          "id": "canary-180m",
-          "wrong": 1,
-          "ops": [
-            [
-              "s",
-              "misses"
-            ],
-            [
-              "k",
-              "grey"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "met"
-            ],
-            [
-              "k",
-              "southerners"
-            ],
-            [
-              "k",
-              "before"
-            ],
-            [
-              "k",
-              "but"
-            ],
-            [
-              "k",
-              "not"
-            ],
-            [
-              "k",
-              "intimately"
+              "err"
             ],
             [
               "k",
@@ -567,71 +445,31 @@
             ],
             [
               "k",
-              "she"
+              "at"
             ],
             [
               "k",
-              "always"
+              "least"
             ],
             [
               "k",
-              "had"
+              "no"
             ],
             [
               "k",
-              "in"
+              "one"
             ],
             [
               "k",
-              "mind"
+              "can"
             ],
             [
               "k",
-              "vividly"
+              "accuse"
             ],
             [
               "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
-            ],
-            [
-              "k",
-              "to"
-            ],
-            [
-              "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "subject"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
+              "you"
             ],
             [
               "k",
@@ -639,101 +477,7 @@
             ],
             [
               "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
-            ]
-          ]
-        },
-        {
-          "id": "cohere-transcribe",
-          "wrong": 1,
-          "ops": [
-            [
-              "k",
-              "missus"
-            ],
-            [
-              "s",
-              "gray"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "met"
-            ],
-            [
-              "k",
-              "southerners"
-            ],
-            [
-              "k",
-              "before"
-            ],
-            [
-              "k",
-              "but"
-            ],
-            [
-              "k",
-              "not"
-            ],
-            [
-              "k",
-              "intimately"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "always"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "mind"
-            ],
-            [
-              "k",
-              "vividly"
-            ],
-            [
-              "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
-            ],
-            [
-              "k",
-              "to"
-            ],
-            [
-              "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
+              "being"
             ],
             [
               "k",
@@ -741,495 +485,49 @@
             ],
             [
               "k",
-              "subject"
+              "callous"
             ],
             [
               "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
+              "criminal"
             ]
           ]
         },
         {
           "id": "fluid-speech-mini",
-          "wrong": 1,
-          "ops": [
-            [
-              "s",
-              "mrs"
-            ],
-            [
-              "k",
-              "grey"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "met"
-            ],
-            [
-              "k",
-              "southerners"
-            ],
-            [
-              "k",
-              "before"
-            ],
-            [
-              "k",
-              "but"
-            ],
-            [
-              "k",
-              "not"
-            ],
-            [
-              "k",
-              "intimately"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "always"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "mind"
-            ],
-            [
-              "k",
-              "vividly"
-            ],
-            [
-              "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
-            ],
-            [
-              "k",
-              "to"
-            ],
-            [
-              "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "subject"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
-            ]
-          ]
-        },
-        {
-          "id": "moonshine-base",
-          "wrong": 2,
-          "ops": [
-            [
-              "s",
-              "mrs"
-            ],
-            [
-              "s",
-              "gray"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "met"
-            ],
-            [
-              "k",
-              "southerners"
-            ],
-            [
-              "k",
-              "before"
-            ],
-            [
-              "k",
-              "but"
-            ],
-            [
-              "k",
-              "not"
-            ],
-            [
-              "k",
-              "intimately"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "always"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "mind"
-            ],
-            [
-              "k",
-              "vividly"
-            ],
-            [
-              "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
-            ],
-            [
-              "k",
-              "to"
-            ],
-            [
-              "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "subject"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
-            ]
-          ]
-        },
-        {
-          "id": "nemotron-3.5",
-          "wrong": 2,
-          "ops": [
-            [
-              "k",
-              "missus"
-            ],
-            [
-              "k",
-              "grey"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "met"
-            ],
-            [
-              "k",
-              "southerners"
-            ],
-            [
-              "k",
-              "before"
-            ],
-            [
-              "k",
-              "but"
-            ],
-            [
-              "k",
-              "not"
-            ],
-            [
-              "k",
-              "intimately"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "always"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "mind"
-            ],
-            [
-              "k",
-              "vividly"
-            ],
-            [
-              "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
-            ],
-            [
-              "k",
-              "to"
-            ],
-            [
-              "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "subject"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "introducing"
-            ],
-            [
-              "a",
-              "forth"
-            ],
-            [
-              "s",
-              "with"
-            ]
-          ]
-        },
-        {
-          "id": "nemotron-en",
           "wrong": 0,
           "ops": [
             [
               "k",
-              "missus"
+              "come"
             ],
             [
               "k",
-              "grey"
+              "come"
             ],
             [
               "k",
-              "had"
+              "said"
             ],
             [
               "k",
-              "met"
+              "holmes"
             ],
             [
               "k",
-              "southerners"
+              "kindly"
             ],
             [
               "k",
-              "before"
+              "it"
             ],
             [
               "k",
-              "but"
+              "is"
             ],
             [
               "k",
-              "not"
-            ],
-            [
-              "k",
-              "intimately"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "always"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "mind"
-            ],
-            [
-              "k",
-              "vividly"
-            ],
-            [
-              "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
+              "human"
             ],
             [
               "k",
@@ -1237,89 +535,7 @@
             ],
             [
               "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "subject"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
-            ]
-          ]
-        },
-        {
-          "id": "parakeet-110m",
-          "wrong": 3,
-          "ops": [
-            [
-              "s",
-              "misses"
-            ],
-            [
-              "s",
-              "gray"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "met"
-            ],
-            [
-              "k",
-              "southerners"
-            ],
-            [
-              "k",
-              "before"
-            ],
-            [
-              "k",
-              "but"
-            ],
-            [
-              "k",
-              "not"
-            ],
-            [
-              "k",
-              "intimately"
+              "err"
             ],
             [
               "k",
@@ -1327,71 +543,31 @@
             ],
             [
               "k",
-              "she"
+              "at"
             ],
             [
               "k",
-              "always"
+              "least"
             ],
             [
               "k",
-              "had"
+              "no"
             ],
             [
               "k",
-              "in"
+              "one"
             ],
             [
               "k",
-              "mind"
+              "can"
             ],
             [
               "k",
-              "vividly"
+              "accuse"
             ],
             [
               "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
-            ],
-            [
-              "k",
-              "to"
-            ],
-            [
-              "k",
-              "poor"
-            ],
-            [
-              "s",
-              "ngroes"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "subject"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
+              "you"
             ],
             [
               "k",
@@ -1399,101 +575,7 @@
             ],
             [
               "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
-            ]
-          ]
-        },
-        {
-          "id": "parakeet-unified",
-          "wrong": 1,
-          "ops": [
-            [
-              "s",
-              "misses"
-            ],
-            [
-              "k",
-              "grey"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "met"
-            ],
-            [
-              "k",
-              "southerners"
-            ],
-            [
-              "k",
-              "before"
-            ],
-            [
-              "k",
-              "but"
-            ],
-            [
-              "k",
-              "not"
-            ],
-            [
-              "k",
-              "intimately"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "always"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "mind"
-            ],
-            [
-              "k",
-              "vividly"
-            ],
-            [
-              "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
-            ],
-            [
-              "k",
-              "to"
-            ],
-            [
-              "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
+              "being"
             ],
             [
               "k",
@@ -1501,113 +583,49 @@
             ],
             [
               "k",
-              "subject"
+              "callous"
             ],
             [
               "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
+              "criminal"
             ]
           ]
         },
         {
           "id": "parakeet-v2",
-          "wrong": 2,
+          "wrong": 0,
           "ops": [
             [
-              "s",
-              "misses"
-            ],
-            [
-              "s",
-              "gray"
+              "k",
+              "come"
             ],
             [
               "k",
-              "had"
+              "come"
             ],
             [
               "k",
-              "met"
+              "said"
             ],
             [
               "k",
-              "southerners"
+              "holmes"
             ],
             [
               "k",
-              "before"
+              "kindly"
             ],
             [
               "k",
-              "but"
+              "it"
             ],
             [
               "k",
-              "not"
+              "is"
             ],
             [
               "k",
-              "intimately"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "always"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "mind"
-            ],
-            [
-              "k",
-              "vividly"
-            ],
-            [
-              "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
+              "human"
             ],
             [
               "k",
@@ -1615,35 +633,39 @@
             ],
             [
               "k",
-              "poor"
+              "err"
             ],
             [
               "k",
-              "negroes"
+              "and"
             ],
             [
               "k",
-              "a"
+              "at"
             ],
             [
               "k",
-              "subject"
+              "least"
             ],
             [
               "k",
-              "she"
+              "no"
             ],
             [
               "k",
-              "made"
+              "one"
             ],
             [
               "k",
-              "a"
+              "can"
             ],
             [
               "k",
-              "point"
+              "accuse"
+            ],
+            [
+              "k",
+              "you"
             ],
             [
               "k",
@@ -1651,215 +673,57 @@
             ],
             [
               "k",
-              "introducing"
+              "being"
             ],
             [
               "k",
-              "forthwith"
+              "a"
+            ],
+            [
+              "k",
+              "callous"
+            ],
+            [
+              "k",
+              "criminal"
             ]
           ]
         },
         {
           "id": "parakeet-v3",
-          "wrong": 2,
-          "ops": [
-            [
-              "s",
-              "misses"
-            ],
-            [
-              "s",
-              "gray"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "met"
-            ],
-            [
-              "k",
-              "southerners"
-            ],
-            [
-              "k",
-              "before"
-            ],
-            [
-              "k",
-              "but"
-            ],
-            [
-              "k",
-              "not"
-            ],
-            [
-              "k",
-              "intimately"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "always"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "mind"
-            ],
-            [
-              "k",
-              "vividly"
-            ],
-            [
-              "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
-            ],
-            [
-              "k",
-              "to"
-            ],
-            [
-              "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "subject"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
-            ]
-          ]
-        },
-        {
-          "id": "qwen3-asr-0.6b",
           "wrong": 1,
           "ops": [
             [
               "k",
-              "missus"
-            ],
-            [
-              "s",
-              "gray"
+              "come"
             ],
             [
               "k",
-              "had"
+              "come"
             ],
             [
               "k",
-              "met"
+              "said"
             ],
             [
               "k",
-              "southerners"
+              "holmes"
             ],
             [
               "k",
-              "before"
+              "kindly"
             ],
             [
               "k",
-              "but"
+              "it"
             ],
             [
               "k",
-              "not"
+              "is"
             ],
             [
               "k",
-              "intimately"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "always"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "mind"
-            ],
-            [
-              "k",
-              "vividly"
-            ],
-            [
-              "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
+              "human"
             ],
             [
               "k",
@@ -1867,89 +731,7 @@
             ],
             [
               "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "subject"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
-            ]
-          ]
-        },
-        {
-          "id": "whisper-distil-v3.5",
-          "wrong": 2,
-          "ops": [
-            [
-              "s",
-              "mrs"
-            ],
-            [
-              "s",
-              "gray"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "met"
-            ],
-            [
-              "k",
-              "southerners"
-            ],
-            [
-              "k",
-              "before"
-            ],
-            [
-              "k",
-              "but"
-            ],
-            [
-              "k",
-              "not"
-            ],
-            [
-              "k",
-              "intimately"
+              "err"
             ],
             [
               "k",
@@ -1957,71 +739,31 @@
             ],
             [
               "k",
-              "she"
+              "at"
             ],
             [
               "k",
-              "always"
+              "least"
             ],
             [
               "k",
-              "had"
+              "no"
             ],
             [
               "k",
-              "in"
+              "one"
             ],
             [
               "k",
-              "mind"
+              "can"
             ],
             [
               "k",
-              "vividly"
+              "accuse"
             ],
             [
               "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
-            ],
-            [
-              "k",
-              "to"
-            ],
-            [
-              "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "subject"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
+              "you"
             ],
             [
               "k",
@@ -2029,137 +771,19 @@
             ],
             [
               "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
-            ]
-          ]
-        },
-        {
-          "id": "whisper-turbo",
-          "wrong": 2,
-          "ops": [
-            [
-              "s",
-              "mrs"
-            ],
-            [
-              "s",
-              "gray"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "met"
-            ],
-            [
-              "k",
-              "southerners"
-            ],
-            [
-              "k",
-              "before"
-            ],
-            [
-              "k",
-              "but"
-            ],
-            [
-              "k",
-              "not"
-            ],
-            [
-              "k",
-              "intimately"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "she"
-            ],
-            [
-              "k",
-              "always"
-            ],
-            [
-              "k",
-              "had"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "mind"
-            ],
-            [
-              "k",
-              "vividly"
-            ],
-            [
-              "k",
-              "their"
-            ],
-            [
-              "k",
-              "cruelty"
-            ],
-            [
-              "k",
-              "to"
-            ],
-            [
-              "k",
-              "poor"
-            ],
-            [
-              "k",
-              "negroes"
+              "being"
             ],
             [
               "k",
               "a"
             ],
             [
-              "k",
-              "subject"
+              "s",
+              "callo"
             ],
             [
               "k",
-              "she"
-            ],
-            [
-              "k",
-              "made"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "point"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "introducing"
-            ],
-            [
-              "k",
-              "forthwith"
+              "criminal"
             ]
           ]
         }
@@ -2169,8 +793,8 @@
       "kind": "Audiobook, hard",
       "source": "LibriSpeech other",
       "secs": 12.5,
-      "audio": "/bench/clips/librispeech-other-0013.mp3",
-      "said": "on the left the coil of rope in the center the model of a sailing ship in a green glass bottle and on the right the wooden statue of a negro boy in baggy trousers turkish jacket and white turban",
+      "audio": "/bench/clips/librispeech-other-0014.mp3",
+      "said": "now then said the count returning his tablets to his pocket make yourself perfectly easy the hand of your time piece will not be more accurate in marking the time than myself",
       "takes": [
         {
           "id": "bark-3.0-clean",
@@ -2178,7 +802,15 @@
           "ops": [
             [
               "k",
-              "on"
+              "now"
+            ],
+            [
+              "k",
+              "then"
+            ],
+            [
+              "k",
+              "said"
             ],
             [
               "k",
@@ -2186,7 +818,47 @@
             ],
             [
               "k",
-              "left"
+              "count"
+            ],
+            [
+              "k",
+              "returning"
+            ],
+            [
+              "k",
+              "his"
+            ],
+            [
+              "k",
+              "tablets"
+            ],
+            [
+              "k",
+              "to"
+            ],
+            [
+              "k",
+              "his"
+            ],
+            [
+              "k",
+              "pocket"
+            ],
+            [
+              "k",
+              "make"
+            ],
+            [
+              "k",
+              "yourself"
+            ],
+            [
+              "k",
+              "perfectly"
+            ],
+            [
+              "k",
+              "easy"
             ],
             [
               "k",
@@ -2194,7 +866,7 @@
             ],
             [
               "k",
-              "coil"
+              "hand"
             ],
             [
               "k",
@@ -2202,7 +874,35 @@
             ],
             [
               "k",
-              "rope"
+              "your"
+            ],
+            [
+              "k",
+              "time"
+            ],
+            [
+              "k",
+              "piece"
+            ],
+            [
+              "k",
+              "will"
+            ],
+            [
+              "k",
+              "not"
+            ],
+            [
+              "k",
+              "be"
+            ],
+            [
+              "k",
+              "more"
+            ],
+            [
+              "k",
+              "accurate"
             ],
             [
               "k",
@@ -2210,11 +910,7 @@
             ],
             [
               "k",
-              "the"
-            ],
-            [
-              "k",
-              "center"
+              "marking"
             ],
             [
               "k",
@@ -2222,1125 +918,33 @@
             ],
             [
               "k",
-              "model"
+              "time"
             ],
             [
               "k",
-              "of"
+              "than"
             ],
             [
               "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "green"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
-            ]
-          ]
-        },
-        {
-          "id": "canary-180m",
-          "wrong": 2,
-          "ops": [
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "left"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "coil"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "rope"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "s",
-              "centre"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "model"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "s",
-              "grain"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
-            ]
-          ]
-        },
-        {
-          "id": "cohere-transcribe",
-          "wrong": 2,
-          "ops": [
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "left"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "coil"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "rope"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "s",
-              "centre"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "model"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "s",
-              "grained"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
+              "myself"
             ]
           ]
         },
         {
           "id": "fluid-speech-mini",
-          "wrong": 1,
-          "ops": [
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "left"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "coil"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "rope"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "s",
-              "centre"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "model"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "green"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
-            ]
-          ]
-        },
-        {
-          "id": "moonshine-base",
-          "wrong": 4,
-          "ops": [
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "left"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "coil"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "rope"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "s",
-              "centre"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "model"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "s",
-              "grained"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "s",
-              "veneegro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "s",
-              "and"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
-            ]
-          ]
-        },
-        {
-          "id": "nemotron-3.5",
-          "wrong": 4,
-          "ops": [
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "left"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "coil"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "rope"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "s",
-              "centre"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "model"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "s",
-              "grain"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "s",
-              "the"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "s",
-              "and"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
-            ]
-          ]
-        },
-        {
-          "id": "nemotron-en",
-          "wrong": 3,
-          "ops": [
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "left"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "coil"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "rope"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "s",
-              "centre"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "model"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "s",
-              "grain"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "s",
-              "and"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
-            ]
-          ]
-        },
-        {
-          "id": "parakeet-110m",
           "wrong": 0,
           "ops": [
             [
               "k",
-              "on"
+              "now"
+            ],
+            [
+              "k",
+              "then"
+            ],
+            [
+              "k",
+              "said"
             ],
             [
               "k",
@@ -3348,7 +952,47 @@
             ],
             [
               "k",
-              "left"
+              "count"
+            ],
+            [
+              "k",
+              "returning"
+            ],
+            [
+              "k",
+              "his"
+            ],
+            [
+              "k",
+              "tablets"
+            ],
+            [
+              "k",
+              "to"
+            ],
+            [
+              "k",
+              "his"
+            ],
+            [
+              "k",
+              "pocket"
+            ],
+            [
+              "k",
+              "make"
+            ],
+            [
+              "k",
+              "yourself"
+            ],
+            [
+              "k",
+              "perfectly"
+            ],
+            [
+              "k",
+              "easy"
             ],
             [
               "k",
@@ -3356,7 +1000,7 @@
             ],
             [
               "k",
-              "coil"
+              "hand"
             ],
             [
               "k",
@@ -3364,7 +1008,35 @@
             ],
             [
               "k",
-              "rope"
+              "your"
+            ],
+            [
+              "k",
+              "time"
+            ],
+            [
+              "k",
+              "piece"
+            ],
+            [
+              "k",
+              "will"
+            ],
+            [
+              "k",
+              "not"
+            ],
+            [
+              "k",
+              "be"
+            ],
+            [
+              "k",
+              "more"
+            ],
+            [
+              "k",
+              "accurate"
             ],
             [
               "k",
@@ -3372,11 +1044,7 @@
             ],
             [
               "k",
-              "the"
-            ],
-            [
-              "k",
-              "center"
+              "marking"
             ],
             [
               "k",
@@ -3384,295 +1052,33 @@
             ],
             [
               "k",
-              "model"
+              "time"
             ],
             [
               "k",
-              "of"
+              "than"
             ],
             [
               "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "green"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
-            ]
-          ]
-        },
-        {
-          "id": "parakeet-unified",
-          "wrong": 2,
-          "ops": [
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "left"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "coil"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "rope"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "s",
-              "centre"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "model"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "s",
-              "grain"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
+              "myself"
             ]
           ]
         },
         {
           "id": "parakeet-v2",
-          "wrong": 1,
+          "wrong": 0,
           "ops": [
             [
               "k",
-              "on"
+              "now"
+            ],
+            [
+              "k",
+              "then"
+            ],
+            [
+              "k",
+              "said"
             ],
             [
               "k",
@@ -3680,7 +1086,47 @@
             ],
             [
               "k",
-              "left"
+              "count"
+            ],
+            [
+              "k",
+              "returning"
+            ],
+            [
+              "k",
+              "his"
+            ],
+            [
+              "k",
+              "tablets"
+            ],
+            [
+              "k",
+              "to"
+            ],
+            [
+              "k",
+              "his"
+            ],
+            [
+              "k",
+              "pocket"
+            ],
+            [
+              "k",
+              "make"
+            ],
+            [
+              "k",
+              "yourself"
+            ],
+            [
+              "k",
+              "perfectly"
+            ],
+            [
+              "k",
+              "easy"
             ],
             [
               "k",
@@ -3688,7 +1134,7 @@
             ],
             [
               "k",
-              "coil"
+              "hand"
             ],
             [
               "k",
@@ -3696,7 +1142,35 @@
             ],
             [
               "k",
-              "rope"
+              "your"
+            ],
+            [
+              "k",
+              "time"
+            ],
+            [
+              "k",
+              "piece"
+            ],
+            [
+              "k",
+              "will"
+            ],
+            [
+              "k",
+              "not"
+            ],
+            [
+              "k",
+              "be"
+            ],
+            [
+              "k",
+              "more"
+            ],
+            [
+              "k",
+              "accurate"
             ],
             [
               "k",
@@ -3704,11 +1178,7 @@
             ],
             [
               "k",
-              "the"
-            ],
-            [
-              "s",
-              "centre"
+              "marking"
             ],
             [
               "k",
@@ -3716,295 +1186,33 @@
             ],
             [
               "k",
-              "model"
+              "time"
             ],
             [
               "k",
-              "of"
+              "than"
             ],
             [
               "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "green"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
+              "myself"
             ]
           ]
         },
         {
           "id": "parakeet-v3",
-          "wrong": 1,
-          "ops": [
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "left"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "coil"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "rope"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "s",
-              "centre"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "model"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "green"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
-            ]
-          ]
-        },
-        {
-          "id": "qwen3-asr-0.6b",
           "wrong": 0,
           "ops": [
             [
               "k",
-              "on"
+              "now"
+            ],
+            [
+              "k",
+              "then"
+            ],
+            [
+              "k",
+              "said"
             ],
             [
               "k",
@@ -4012,7 +1220,47 @@
             ],
             [
               "k",
-              "left"
+              "count"
+            ],
+            [
+              "k",
+              "returning"
+            ],
+            [
+              "k",
+              "his"
+            ],
+            [
+              "k",
+              "tablets"
+            ],
+            [
+              "k",
+              "to"
+            ],
+            [
+              "k",
+              "his"
+            ],
+            [
+              "k",
+              "pocket"
+            ],
+            [
+              "k",
+              "make"
+            ],
+            [
+              "k",
+              "yourself"
+            ],
+            [
+              "k",
+              "perfectly"
+            ],
+            [
+              "k",
+              "easy"
             ],
             [
               "k",
@@ -4020,7 +1268,7 @@
             ],
             [
               "k",
-              "coil"
+              "hand"
             ],
             [
               "k",
@@ -4028,7 +1276,35 @@
             ],
             [
               "k",
-              "rope"
+              "your"
+            ],
+            [
+              "k",
+              "time"
+            ],
+            [
+              "k",
+              "piece"
+            ],
+            [
+              "k",
+              "will"
+            ],
+            [
+              "k",
+              "not"
+            ],
+            [
+              "k",
+              "be"
+            ],
+            [
+              "k",
+              "more"
+            ],
+            [
+              "k",
+              "accurate"
             ],
             [
               "k",
@@ -4036,11 +1312,7 @@
             ],
             [
               "k",
-              "the"
-            ],
-            [
-              "k",
-              "center"
+              "marking"
             ],
             [
               "k",
@@ -4048,455 +1320,15 @@
             ],
             [
               "k",
-              "model"
+              "time"
             ],
             [
               "k",
-              "of"
+              "than"
             ],
             [
               "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "green"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
-            ]
-          ]
-        },
-        {
-          "id": "whisper-distil-v3.5",
-          "wrong": 0,
-          "ops": [
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "left"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "coil"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "rope"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "center"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "model"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "green"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
-            ]
-          ]
-        },
-        {
-          "id": "whisper-turbo",
-          "wrong": 3,
-          "ops": [
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "left"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "coil"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "rope"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "s",
-              "centre"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "model"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "sailing"
-            ],
-            [
-              "k",
-              "ship"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "s",
-              "grain"
-            ],
-            [
-              "k",
-              "glass"
-            ],
-            [
-              "k",
-              "bottle"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "on"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "right"
-            ],
-            [
-              "k",
-              "the"
-            ],
-            [
-              "k",
-              "wooden"
-            ],
-            [
-              "k",
-              "statue"
-            ],
-            [
-              "k",
-              "of"
-            ],
-            [
-              "k",
-              "a"
-            ],
-            [
-              "k",
-              "negro"
-            ],
-            [
-              "k",
-              "boy"
-            ],
-            [
-              "k",
-              "in"
-            ],
-            [
-              "k",
-              "baggy"
-            ],
-            [
-              "k",
-              "trousers"
-            ],
-            [
-              "a",
-              "a"
-            ],
-            [
-              "k",
-              "turkish"
-            ],
-            [
-              "k",
-              "jacket"
-            ],
-            [
-              "k",
-              "and"
-            ],
-            [
-              "k",
-              "white"
-            ],
-            [
-              "k",
-              "turban"
+              "myself"
             ]
           ]
         }
