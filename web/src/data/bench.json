@@ -1,5 +1,5 @@
 {
-  "date": "2 November 2026",
+  "date": "31 December 2026",
   "clips": 800,
   "engine": "sherpa-onnx 1.13.8, int8",
   "models": [
@@ -83,7 +83,7 @@
       "note": "Every word",
       "license": "CC BY 4.0",
       "heyra": true,
-      "mb": 60,
+      "mb": 401,
       "speed": 11,
       "average": 6.71,
       "meant": 6.2,
@@ -337,6 +337,78 @@
         "librispeech-other": 4.7,
         "spgispeech": 3.4,
         "voxpopuli": 4.9
+      }
+    },
+    {
+      "id": "parakeet-ultra",
+      "name": "Parakeet Ultra",
+      "by": "Moondream",
+      "langs": "25 languages",
+      "note": "Built on Parakeet v3",
+      "license": "CC BY 4.0",
+      "heyra": false,
+      "mb": 672,
+      "speed": null,
+      "average": 6.74,
+      "meant": 6.17,
+      "v": {
+        "ami": 10.19,
+        "disfluency": 3.34,
+        "disfluency-meant": 17.05,
+        "earnings22": 12.56,
+        "gigaspeech": 10.64,
+        "librispeech-clean": 2.3,
+        "librispeech-other": 3.58,
+        "spgispeech": 4.23,
+        "voxpopuli": 3.68
+      }
+    },
+    {
+      "id": "fluid-pro",
+      "name": "Fluid Speech Pro",
+      "by": "FluidVoice",
+      "langs": "English",
+      "note": "Every word",
+      "license": "CC BY 4.0",
+      "heyra": false,
+      "mb": 801,
+      "speed": null,
+      "average": 6.53,
+      "meant": 6,
+      "v": {
+        "ami": 10.45,
+        "disfluency": 3.01,
+        "disfluency-meant": 16.57,
+        "earnings22": 11.49,
+        "gigaspeech": 10.64,
+        "librispeech-clean": 2.06,
+        "librispeech-other": 3.15,
+        "spgispeech": 5.14,
+        "voxpopuli": 2.79
+      }
+    },
+    {
+      "id": "peel-listen-1-71mb",
+      "name": "Peel Listen 1",
+      "by": "Banana Peel Labs",
+      "langs": "English",
+      "note": "The smallest that holds up",
+      "license": "Apache 2.0",
+      "heyra": false,
+      "mb": 71,
+      "speed": null,
+      "average": 9.12,
+      "meant": 8.53,
+      "v": {
+        "ami": 12.58,
+        "disfluency": 4.64,
+        "disfluency-meant": 17.79,
+        "earnings22": 15.78,
+        "gigaspeech": 10.6,
+        "librispeech-clean": 3.48,
+        "librispeech-other": 6.12,
+        "spgispeech": 6.24,
+        "voxpopuli": 9.04
       }
     }
   ],
