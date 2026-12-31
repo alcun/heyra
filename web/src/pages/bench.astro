@@ -368,7 +368,7 @@ const data = { models: models.map(({ id, name, langs, heyra, mb, speed, average,
           </tbody>
         </table>
       </div>
-      <p class="small">Words wrong in 100, from 100 clips of people reading aloud in each language (FLEURS). The gap is clear in German and Ukrainian, and too close to call in the other four. Scored by the Open ASR Leaderboard's rules, so don't compare these with the English numbers.</p>
+      <p class="small">Words wrong in 100: lower wins. People reading aloud, 100 clips a language. Scored differently from the English table.</p>
     </section>
 
     <section aria-labelledby="plot-title">
@@ -439,7 +439,6 @@ const data = { models: models.map(({ id, name, langs, heyra, mb, speed, average,
         <li>800 clips: 100 from each of seven public test sets, plus DisfluencySpeech for talk off the cuff.</li>
         <li>Every model runs the way Heyra runs it: int8, 4 CPU threads, takes cut into 15-second pieces.</li>
         <li>Scored by words wrong in 100. Case and punctuation don't count.</li>
-        <li>Parakeet Ultra, Fluid Speech Pro and Peel ran on a different computer, so they have no speed yet.</li>
       </ul>
     </section>
   </main>
