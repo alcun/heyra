@@ -6,6 +6,7 @@ import "../styles/base.css";
 import { deflateSync } from "node:zlib";
 import bench from "../data/bench.json";
 import Analytics from "../components/Analytics.astro";
+import { benchApp } from "../data/downloads";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
@@ -253,6 +254,8 @@ const data = { models: models.map(({ id, name, langs, heyra, mb, speed, average,
     .key .m { text-decoration: line-through; }
 
 
+    .app { display: block; width: 100%; height: auto; }
+    .get { display: flex; flex-wrap: wrap; gap: 12px; }
     ul.method { margin: 0; padding-left: 1.1rem; color: var(--slate); font-size: 0.95rem; display: grid; gap: 6px; }
     @media (max-width: 48rem) {
       .answer { grid-template-columns: minmax(0, 1fr); }
@@ -391,6 +394,17 @@ const data = { models: models.map(({ id, name, langs, heyra, mb, speed, average,
         </div>
       ))}
     </section>
+
+    {benchApp.length > 0 && (
+      <section aria-labelledby="run-title">
+        <h2 id="run-title">Run the bench yourself</h2>
+        <p class="small">Heyra Bench is a free app. Read a few lines aloud and see which model hears you best, turn up the noise, or add a model of your own. Your recordings stay on your computer.</p>
+        <img class="app panel" src="/bench/app.webp" width="1280" height="820" loading="lazy" alt="Heyra Bench: a voice clip with café noise turned up, what each model wrote, and a chart of words wrong as the noise gets louder" />
+        <div class="get">
+          {benchApp.map((d) => <a class="btn primary" href={d.href}>Download for {d.name}</a>)}
+        </div>
+      </section>
+    )}
 
     <section aria-labelledby="method-title">
       <h2 id="method-title">Method</h2>

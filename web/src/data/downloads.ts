@@ -5,3 +5,8 @@ export const downloads = [
   { os: "windows", name: "Windows", href: `${LATEST}/HeyraSetup.exe`, needs: "Windows 10 or 11, 64-bit" },
   { os: "linux", name: "Linux", href: `${LATEST}/Heyra.AppImage`, needs: "64-bit. Ubuntu 22.04, Debian 12, Fedora 36 or later" },
 ];
+
+// Heyra Bench. Empty this list and the bench page leaves the section out.
+export const benchApp = [
+  { os: "windows", name: "Windows", href: "https://github.com/alcun/heyra-bench/releases/latest/download/HeyraBench.zip" },
+];
