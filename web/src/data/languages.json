@@ -1,0 +1,7 @@
+{
+  "names": ["Italian", "Spanish", "German", "French", "Ukrainian", "Polish"],
+  "models": [
+    { "id": "parakeet-ultra", "average": 4.51, "v": [2.27, 2.7, 3.89, 5.06, 6.2, 6.92] },
+    { "id": "parakeet-v3", "average": 5.25, "v": [2.67, 2.89, 4.91, 5.49, 7.76, 7.76] }
+  ]
+}

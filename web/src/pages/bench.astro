@@ -5,6 +5,7 @@
 import "../styles/base.css";
 import { deflateSync } from "node:zlib";
 import bench from "../data/bench.json";
+import languages from "../data/languages.json";
 import Analytics from "../components/Analytics.astro";
 import { benchApp } from "../data/downloads";
 import Header from "../components/Header.astro";
@@ -66,11 +67,11 @@ const low = (list: M[], v: (m: M) => number | null | undefined) =>
 // The answer, from the numbers.
 const meantBest = low(models, (m) => m.v["disfluency-meant"]);
 const avgBest = low(models, (m) => m.average);
-const otherBest = low(models.filter((m) => m.langs !== "English"), (m) => m.average);
+const otherBest = languages.models.reduce((a, b) => (b.average < a.average ? b : a));
 const answer = [
   { when: "To talk and get what you meant", m: meantBest, value: meantBest.v["disfluency-meant"], of: "off the cuff, against what people meant" },
   { when: "Every word, word for word", m: avgBest, value: avgBest.average!, of: "averaged over seven public sets" },
-  { when: "In another language", m: otherBest, value: otherBest.average!, of: `averaged, and ${otherBest.langs}` },
+  { when: "In another language", m: model[otherBest.id], value: otherBest.average, of: `across six languages; it knows ${model[otherBest.id].langs.replace(" languages", "")}` },
 ];
 // Pick your speech: the average first, then each set.
 const views = [{ id: "average", name: "Average", source: "seven public sets" }, ...bench.sets];
@@ -178,7 +179,7 @@ const data = { models: models.map(({ id, name, langs, heyra, mb, speed, average,
     .board-wrap { overflow-x: auto; padding: 0; }
     .board { width: 100%; border-collapse: collapse; font: 400 0.85rem var(--mono); font-variant-numeric: tabular-nums; }
     .board th, .board td { padding: 10px 12px; border-top: 1px solid var(--hair); text-align: right; white-space: nowrap; }
-    .board thead th { border-top: 0; vertical-align: bottom; }
+    .board thead th { border-top: 0; vertical-align: bottom; font: 500 0.75rem/1.3 var(--sans); color: var(--slate); }
     .board thead button { all: unset; cursor: pointer; font: 500 0.75rem/1.3 var(--sans); color: var(--slate); white-space: normal; display: inline-block; max-width: 7rem; }
     .board thead button:hover { color: var(--cream); }
     .board thead button[aria-sort]::after { content: " ↑"; color: var(--gold); }
@@ -344,6 +345,30 @@ const data = { models: models.map(({ id, name, langs, heyra, mb, speed, average,
         ))}
       </div>
       <p class="point" id="rank-point">Fewest mistakes: {ranked[0].name}, {ranked[0].average!.toFixed(1)} in 100. Gold: in Heyra.</p>
+    </section>
+
+    <section aria-labelledby="lang-title">
+      <h2 id="lang-title">Other languages</h2>
+      <div class="board-wrap panel">
+        <table class="board">
+          <thead>
+            <tr>
+              <th scope="col" class="model-col">Model</th>
+              <th scope="col">Average</th>
+              {languages.names.map((n) => <th scope="col">{n}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {languages.models.map((l) => (
+              <tr>
+                <th scope="row" class="model-col"><b>{model[l.id].name}</b><span>{model[l.id].by}{model[l.id].heyra && <> · <i>in Heyra</i></>}</span></th>
+                {[l.average, ...l.v].map((v, i) => <td class={languages.models.every((o) => v <= [o.average, ...o.v][i]) ? "best" : undefined}>{v.toFixed(1)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Words wrong in 100, from 100 clips of people reading aloud in each language (FLEURS). The gap is clear in German and Ukrainian, and too close to call in the other four. Scored by the Open ASR Leaderboard's rules, so don't compare these with the English numbers.</p>
     </section>
 
     <section aria-labelledby="plot-title">
