@@ -346,7 +346,7 @@
       "langs": "25 languages",
       "note": "Built on Parakeet v3",
       "license": "CC BY 4.0",
-      "heyra": false,
+      "heyra": true,
       "mb": 672,
       "speed": null,
       "average": 6.74,

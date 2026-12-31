@@ -15,7 +15,7 @@ const old = JSON.parse(readFileSync("src/data/bench.json", "utf8"));
 
 // What the page says about each model. Anything not listed here stays off the page.
 const META = {
-  "parakeet-ultra": { name: "Parakeet Ultra", by: "Moondream", langs: "25 languages", note: "Built on Parakeet v3", license: "CC BY 4.0" }, // no speed: run on another computer
+  "parakeet-ultra": { name: "Parakeet Ultra", by: "Moondream", langs: "25 languages", note: "Built on Parakeet v3", license: "CC BY 4.0", heyra: true }, // no speed: run on another computer
   "fluid-pro": { name: "Fluid Speech Pro", by: "FluidVoice", langs: "English", note: "Every word", license: "CC BY 4.0" }, // no speed: run on another computer
   "peel-listen-1-71mb": { name: "Peel Listen 1", by: "Banana Peel Labs", langs: "English", note: "The smallest that holds up", license: "Apache 2.0" }, // no speed: run on another computer
   "bark-3.0-clean": { name: "Bark 3.0 Clean", by: "Underdog", langs: "English", note: "Leaves out “um” and “uh”", license: "CC BY 4.0", heyra: true },
